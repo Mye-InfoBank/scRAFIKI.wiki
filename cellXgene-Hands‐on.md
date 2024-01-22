@@ -10,3 +10,85 @@ For our *SIMBA* (Single-cell Integration Methods for Big Atlases) project, we ha
 - [Breast cancer](https://exbio.wzw.tum.de/brca_atlas/)
 
 # User interface
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/b28bb2cf-a7c4-4883-a2f2-6c60648205be)
+
+The CELLxGENE interface offers a comprehensive overview of atlas data, with each cell represented as a point in the embedding plot at the center. We have implemented three distinct integration methods (harmony, scvi, scanvi), which you can select using the button located below the embedding plot in the left corner.
+CELLxGENE has a toolbar enabling:
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/602ac64c-622f-403f-a61e-c85234d51779)
+
+**1** Setting populations to find marker genes;\
+**2** Finding marker genes;\
+**3** Subset cells based on a current selection;\ 
+**4** Reset to all data;\
+**5** Lasso selection tooltip;\ 
+**6** Number coloring and move canvas tooltip;\
+**7** Display categorical labels (when coloring by a category);\ 
+**8** Clip numerical values;\
+**9** Undoing actions;\
+**10** Redoing actions
+
+On the left side, you'll find all categorical and numerical metadata of the data, starting with the categroical. You can explore all values by expanding the category (>) and color the embedding plot by selecting the "drop" icon on the side.
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/5b71ec3e-17fd-4b44-8c42-eb6cd6ea17b9)
+
+Scrolling down reveals statistical tests and histograms for further analysis of specific qualities.
+On the right side, you have options for selecting genes and generating gene sets, which will be explained in more detail in the following steps.
+
+# Instructions for Key Procedures
+## Subsetting (Myeloid) cells
+- Color the categorical metadata by selecting the "cell_type" of interest (e.g., Myeloid).
+- Open all values by clicking on the categorical metadata ">" icon.
+- Choose and select only the "Myeloid" cell type.
+You will observe that the selected "Myeloid" cells are now visually emphasized in the embedding plot.
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/fe9ac064-92b7-4dc3-8d7d-f0e3fbfea999)
+
+- Click the "Subset cells based on a current selection" button (3) to create the subset.
+
+Now, you can focus on and analyze genes and gene sets specifically within the subset of Myeloid cells, streamlining your exploration.
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/572508d6-9cfd-41da-bd8c-f3a346badee4)
+
+## Exploring marker genes 
+- Search for genes of interest, such as known marker genes.
+- Expand the gene entry to visualize the distribution via a histogram.
+- Color your plot based on the expression of the selected gene.
+
+You can visualize their distribution and observe how they relate to specific cell populations. Additionally, explore bivariate plots to assess potential correlations between the expression of two different genes, by selecting “y” and “x” accordingly. 
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/3d3dfe01-19e6-4918-abe9-73e9f9169f81)
+
+## Exploring gene sets
+- Create personalized gene sets by adding a name, description, and a list of genes.
+- Analyze the average distribution of values via the histogram
+- Select genes for plotting and coloring to investigate co-regulation patterns and expression values.
+
+This functionality empowers you to curate and explore sets of genes, allowing for a more comprehensive analysis of co-regulation patterns and the combined expression dynamics within the datasets.
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/5edbd35f-90de-4b26-a953-8e3cce65fa64)
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/a5d8ab61-8e20-44d8-b9f5-aaa2ab48a7da)
+
+## Enabling marker gene identification 
+- Utilize the toolbar to set populations for marker gene identification (as described above) 
+- You can also select them by using the “lasso selection toollift” (4)
+- Click on the "Set populations to find marker genes" button (1)
+- Click on the “Find marker genes" button (2) 
+
+This feature enables the identification of marker genes specific to selected populations and will provide gene sets containing the marker genes and their expression values and analyzed more in detail. 
+
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/d9f9a02e-becb-42b8-8808-e6e9fe27bd6a)
+
+# Expectations
+
+# Reference Material
+If these functionalities have sparked your interest, we recommend exploring the official CELLxGENE website and engaging with the tutorials. This will provide you with a comprehensive understanding of the tool's capabilities for your single-cell analysis.
+
+- [Website](https://cellxgene.cziscience.com/docs/01__CellxGene)
+- [Tutorials](https://cellxgene.cziscience.com/docs/04__Analyze%20Public%20Data/4_1__Hosted%20Tutorials)
+
+
+
+
+
