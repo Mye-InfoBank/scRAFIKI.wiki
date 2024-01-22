@@ -10,7 +10,7 @@ For our *SIMBA* (Single-cell Integration Methods for Big Atlases) project, we ha
 - [Breast cancer](https://exbio.wzw.tum.de/brca_atlas/)
 
 # User interface
-![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/b28bb2cf-a7c4-4883-a2f2-6c60648205be)
+![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/4fdda432-05c0-42cd-9829-d212535f442b)
 
 The CELLxGENE interface offers a comprehensive overview of atlas data, with each cell represented as a point in the embedding plot at the center. We have implemented three distinct integration methods (harmony, scvi, scanvi), which you can select using the button located below the embedding plot in the left corner.
 CELLxGENE has a toolbar enabling:
