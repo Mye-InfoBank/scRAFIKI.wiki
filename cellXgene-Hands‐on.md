@@ -17,16 +17,16 @@ CELLxGENE has a toolbar enabling:
 
 ![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/602ac64c-622f-403f-a61e-c85234d51779)
 
-**1** Setting populations to find marker genes;\
-**2** Finding marker genes;\
-**3** Subset cells based on a current selection;\ 
-**4** Reset to all data;\
-**5** Lasso selection tooltip;\ 
-**6** Number coloring and move canvas tooltip;\
-**7** Display categorical labels (when coloring by a category);\ 
-**8** Clip numerical values;\
-**9** Undoing actions;\
-**10** Redoing actions
+1. Setting populations to find marker genes
+2. Finding marker genes
+3. Subset cells based on a current selection
+4. Reset to all data
+5. Lasso selection tooltip
+6. Number coloring and move canvas tooltip
+7. Display categorical labels (when coloring by a category)
+8. Clip numerical values
+9. Undoing actions
+10. Redoing actions
 
 On the left side, you'll find all categorical and numerical metadata of the data, starting with the categroical. You can explore all values by expanding the category (>) and color the embedding plot by selecting the "drop" icon on the side.
 
