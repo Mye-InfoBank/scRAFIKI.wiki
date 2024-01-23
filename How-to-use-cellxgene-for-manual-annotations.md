@@ -80,8 +80,6 @@ This feature enables the identification of marker genes specific to selected pop
 
 ![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/d9f9a02e-becb-42b8-8808-e6e9fe27bd6a)
 
-# Expectations
-
 # Reference Material
 If these functionalities have sparked your interest, we recommend exploring the official CELLxGENE website and engaging with the tutorials. This will provide you with a comprehensive understanding of the tool's capabilities for your single-cell analysis.
 
