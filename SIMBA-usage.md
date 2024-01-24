@@ -20,6 +20,30 @@ The samplesheet is a csv file with the following column names as header:
 
 Cell filtering will be handled by the pipeline if the respective columns are specified. If filtering has been done before, the columns can be omitted.
 
+## Parameters
+| Parameter | Description | Default |
+| --- | --- | --- |
+| `samplesheet` | Path to the samplesheet | *required* |
+| `outdir` | Path to the output directory | `./output` |
+| `celltypist_model` | Celltypist model to use for annotation, a list of possible values can be found [here](https://www.celltypist.org/models). Make sure to add the `.pkl` extension, e.g. `Cells_Intestinal_Tract.pkl`. If the parameter is `null`, celltypist will not be executed. | `null` |
+| `leiden_resolutions` | List of resolutions for clustering | `[0.25, 0.5, 0.75, 1, 1.5, 2]` |
+| `integration_methods` | List of integration methods to use | `["scvi", "scanvi", "harmony", "scgen", "scanorama", "bbknn", "desc", "combat", "trvaep"]` |
+| `scshc` | Run [sc-SHC](https://github.com/igrabski/sc-SHC) clustering and QC | `false` |
+| `entropy` | Calculate entropy of clusterings compared to batches | `false` |
+| `cell_cycle` | Run cell cycle analysis | `true` |
+| `benchmark_hvgs` | Number of highly variable genes to use for scIB benchmarking. Benchmarking will only be executed, if a positive value is set. | `0` |
+| `integration_hvgs` | Number of highly variable genes to use for integrations. | `6000` |
+| `normalization_method` | Method to use for normalizing count values. Can be one out of: `raw` (no normalization), `scTransform`, `log_total`, `pearson_residuals` | `log_total` |
+| `publish_mode` | Defines if the output files are copied (`copy`) or symlinked (`symlink`) | `symlink` |
+| `max_cpus` | Maximum number of CPUs to use | `60` |
+| `max_memory` | Maximum amount of memory to use | `300.GB` |
+| `max_time` | Maximum runtime of a job | `48.h` |
+
+Parameters can be applied as documented in the [Nextflow documentation](https://www.nextflow.io/docs/latest/config.html#configuration).
+
+Note that the integration methods `scvi` and `scanvi` will be executed regardless of the specified integration methods, as they are required for some downstream analysis steps.
+
+
 ## Profiles
 The following profiles are available:
 - `standard`: Run the pipeline on your local machine without containerization, requires all dependencies to be installed (not recommended)
