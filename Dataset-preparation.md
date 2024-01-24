@@ -63,9 +63,32 @@ This section will be added soon.
 
 # Formatting the metadata
 
-Metadata needs to be annotated following the guidlines we provided in the SIMBA ReadMe: [Prepare data](https://github.com/Mye-InfoBank/SIMBA?tab=readme-ov-file#2-prepare-data).
+In order for the datasets to be integrated using the [LuCA framework](https://www.sciencedirect.com/science/article/pii/S1535610822004998?via%3Dihub), metadata needs to be included with the scRNA-seq data. You have to create AnnData objects for each dataset, containing the UMI counts for each cell. The data need to be stored in the h5ad format.
 
-You can find the guidlines for more refined metadata annotation and the batch annotation [here](https://github.com/Mye-InfoBank/STSM-preprocessing?tab=readme-ov-file#refinement-of-metadata-for-dataset-integration).
+The following metadata fields are required:
+| Field | Description | Axis | Default |
+| --- | --- | --- | --- |
+| batch | Batch identifier, for integration | obs | *required* |
+| cell_type | Cell-type annotation | obs | unknown |
+| condition | The condition of the tissue sample | obs | unknown |
+| sex | The sex of the patient (`female` or `male`) | obs | unknown |
+| patient | The patient identifier | obs | *required* |
+| tissue | The tissue type | obs | *required* |
+
+Batch annotation  plays an important role since it will limit the corrections performed on the datasets.
+Given a dataset, a batch is defined as the group of samples that:
+
+- Come from the same study
+- Are prepared in the same way
+- Are generated with the same sequencing protocol
+
+Given these informations, a dataset containing e.g. samples coming from healthy individuals, samples coming from tumor tissue and TILs-enriched tumor samples will need ot be divided in 3 batches.
+
+Some additional information:
+- Patient and batch identifiers will be prepended with the dataset identifier to ensure uniqueness.
+- Only alphanumeric characters and underscores are allowed for all metadata fields.
+- The first character must be a letter.
+
 
 
 
