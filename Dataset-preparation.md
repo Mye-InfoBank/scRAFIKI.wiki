@@ -1,16 +1,18 @@
-This page should contain a comprehensive guide on how to preprocess datasets for usage with SIMBBA:
+# Converting various data formats to AnnData (h5ad)
+## MTX format
 
-# Loading the Anndata object
+This section assumes that you have got these files (names can differ):
+- `matrix.mtx` : containing the gene expression matrix
+- `features.tsv` : containing the gene names and counts
+- `barcodes.tsv` : containing the barcodes of the cells
 
-For all of the samples of the dataset you will need:
-- matrix.mtx : containing the gene expression matrix
-- features/genes.tsv : containing the gene names and counts
-- barcodes file : containing the barcodes of the cells
+This format can be converted to AnnData using the following function:
 
-We have implemented the function load_mtx to create the anndata object:
-you need to specify the paths to the files of each sample as parameters for the function.
+```python3
+import anndata as ad
+import pandas as pd
+import scanpy as sc
 
-```
 def load_mtx(mtx_path: str, barcodes_path: str, features_path: str, sample_name: str | None = None) -> ad.AnnData:
     adata = sc.read_mtx(mtx_path).transpose()
     
@@ -27,9 +29,12 @@ def load_mtx(mtx_path: str, barcodes_path: str, features_path: str, sample_name:
     return adata
 
 ```
-You can use the function like this:
+The function can be used like this:
 
-```
+```python
+
+sample_names = os.listdir(<dataset dir>)
+
 adata_list = []
 
 for sample_name in tqdm(sample_names[:2]):
@@ -39,12 +44,9 @@ for sample_name in tqdm(sample_names[:2]):
     barcodes_path = os.path.join(sample_dir, "barcodes.tsv")
     features_path = os.path.join(sample_dir, "features.tsv")
 
-    single_adata: ad.AnnData = tb.load_mtx(matrix_path, barcodes_path, features_path, sample_name)
-    
-    # The contents of gene_names are worthless
-    single_adata.var.drop(columns=["gene_names"], inplace=True)
+    single_adata: ad.AnnData = load_mtx(matrix_path, barcodes_path, features_path, sample_name)
 
-    # The dataset contains duplicated gene names
+    # Make sure there are not duplicate gene names
     single_adata.var_names_make_unique()
 
     adata_list.append(single_adata)
