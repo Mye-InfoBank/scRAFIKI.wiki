@@ -69,9 +69,9 @@ The following metadata fields are required:
 | Field | Description | Axis | Default |
 | --- | --- | --- | --- |
 | batch | Batch identifier, for integration | obs | *required* |
-| cell_type | Cell-type annotation | obs | unknown |
-| condition | The condition of the tissue sample | obs | unknown |
-| sex | The sex of the patient (`female` or `male`) | obs | unknown |
+| cell_type | Cell-type annotation | obs | Unknown |
+| condition | The condition of the tissue sample | obs | Unknown |
+| sex | The sex of the patient (`female` or `male`) | obs | Unknown |
 | patient | The patient identifier | obs | *required* |
 | tissue | The tissue type | obs | *required* |
 
