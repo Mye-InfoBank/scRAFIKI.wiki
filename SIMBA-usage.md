@@ -1,0 +1,1 @@
+This page should contain a comprehensive guide on how to run SIMBA
