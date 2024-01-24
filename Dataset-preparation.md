@@ -63,7 +63,7 @@ This section will be added soon.
 
 # Formatting the metadata
 
-In order for the datasets to be integrated using the [LuCA framework](https://www.sciencedirect.com/science/article/pii/S1535610822004998?via%3Dihub), metadata needs to be included with the scRNA-seq data. You have to create AnnData objects for each dataset, containing the UMI counts for each cell. The data need to be stored in the h5ad format.
+In order to make the AnnData file usable with SIMBA, the following metadata needs to be included:
 
 The following metadata fields are required:
 | Field | Description | Axis | Default |
