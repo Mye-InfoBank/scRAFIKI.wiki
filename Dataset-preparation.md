@@ -75,6 +75,8 @@ The following metadata fields are required:
 | patient | The patient identifier | obs | *required* |
 | tissue | The tissue type | obs | *required* |
 
+
+## Batch annotation
 Batch annotation  plays an important role since it will limit the corrections performed on the datasets.
 Given a dataset, a batch is defined as the group of samples that:
 
