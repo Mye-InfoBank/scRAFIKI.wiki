@@ -1,6 +1,7 @@
 Before starting this section, please make sure that your data is preprocessed as described in the [Dataset preparation](https://github.com/Mye-InfoBank/SIMBA/wiki/Dataset-preparation) section of this wiki. 
 
 # Pipeline execution
+The pipeline can be used with the following command:
 ```
 nextflow run Mye-InfoBank/SIMBA -resume -profile <YOUR_PROFILE> --samplesheet "samplesheet.csv"
 ```
