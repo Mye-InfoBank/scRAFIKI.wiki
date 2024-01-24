@@ -53,12 +53,15 @@ for sample_name in tqdm(sample_names[:2]):
 ```
 You might need to concat the single anndata objects afterwards:
 
-```
+```python
 adata = ad.concat(adata_list, join="outer")
 
 ```
 
-# Generating Metadata
+## Seurat format
+This section will be added soon.
+
+# Formatting the metadata
 
 Metadata needs to be annotated following the guidlines we provided in the SIMBA ReadMe: [Prepare data](https://github.com/Mye-InfoBank/SIMBA?tab=readme-ov-file#2-prepare-data).
 
