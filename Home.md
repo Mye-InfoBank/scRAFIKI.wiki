@@ -1,4 +1,4 @@
-Welcome to the SIMBA wiki 🦁!
+Welcome to the SIMBA🦁 wiki!
 
 This wiki conists of several sections:
 * [Dataset preparation](https://github.com/Mye-InfoBank/SIMBA/wiki/Dataset-preparation)
