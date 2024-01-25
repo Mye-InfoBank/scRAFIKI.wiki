@@ -68,13 +68,18 @@ In order to make the AnnData file usable with SIMBA, the following metadata need
 The following metadata fields are required:
 | Field | Description | Axis | Default |
 | --- | --- | --- | --- |
-| batch | Batch identifier, for integration | obs | *required* |
-| cell_type | Cell-type annotation | obs | Unknown |
-| condition | The condition of the tissue sample | obs | Unknown |
-| sex | The sex of the patient (`female` or `male`) | obs | Unknown |
-| patient | The patient identifier | obs | *required* |
-| tissue | The tissue type | obs | *required* |
+| `batch` | Batch identifier, for integration | obs | *required* |
+| `cell_type` | Cell-type annotation | obs | `Unknown` |
+| `condition` | The condition of the tissue sample | obs | `Unknown` |
+| `sex` | The sex of the patient (`female` or `male`) | obs | `Unknown` |
+| `patient` | The patient identifier | obs | *required* |
+| `tissue` | The tissue type | obs | *required* |
 
+Some additional information:
+- Patient and batch identifiers will be prepended with the dataset identifier to ensure uniqueness.
+- Only alphanumeric characters and underscores are allowed for all metadata fields.
+- The first character must be a letter.
+- All additional metadata columns will be discarded.
 
 ## Batch annotation
 Batch annotation  plays an important role since it will limit the corrections performed on the datasets.
@@ -85,12 +90,6 @@ Given a dataset, a batch is defined as the group of samples that:
 - Are generated with the same sequencing protocol
 
 Given these informations, a dataset containing e.g. samples coming from healthy individuals, samples coming from tumor tissue and TILs-enriched tumor samples will need ot be divided in 3 batches.
-
-Some additional information:
-- Patient and batch identifiers will be prepended with the dataset identifier to ensure uniqueness.
-- Only alphanumeric characters and underscores are allowed for all metadata fields.
-- The first character must be a letter.
-
 
 
 
