@@ -29,7 +29,7 @@ def load_mtx(mtx_path: str, barcodes_path: str, features_path: str, sample_name:
     return adata
 
 ```
-The function can be used like this:
+If you have multiple samples, you can iterate them like this:
 
 ```python
 
@@ -52,11 +52,25 @@ for sample_name in sample_names:
 
     adata_list.append(single_adata)
 ```
+This assumes that you have a directory structure like this:
+```
+<dataset dir>
+├── sample1
+│   ├── matrix.mtx
+│   ├── barcodes.tsv
+│   └── features.tsv
+├── sample2
+│   ├── matrix.mtx
+│   ├── barcodes.tsv
+│   └── features.tsv
+└── ...
+```
+If your directory structure differs, please adjust the code accordingly.
+
 You might need to concat the single anndata objects afterwards:
 
 ```python
 adata = ad.concat(adata_list)
-
 ```
 
 ## Coming from R
