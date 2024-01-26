@@ -91,7 +91,7 @@ Given a dataset, a batch is defined as the group of samples that:
 - Are prepared in the same way
 - Are generated with the same sequencing protocol
 
-Given these informations, a dataset containing e.g. samples coming from healthy individuals, samples coming from tumor tissue and TILs-enriched tumor samples will need ot be divided in 3 batches.
+Given these informations, a dataset containing e.g. samples coming from healthy individuals, samples coming from tumor tissue and TILs-enriched tumor samples will need to be divided in 3 batches.
 
 
 
