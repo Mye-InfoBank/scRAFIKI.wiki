@@ -9,14 +9,14 @@ nextflow run Mye-InfoBank/SIMBA -resume -profile <YOUR_PROFILE> --samplesheet "s
 The samplesheet is a csv file with the following column names as header:
 | Column | Description | Default |
 | --- | --- | --- |
-| id | The dataset identifier, needs to be unique across datasets | *required* |
-| input_adata | Path to the input AnnData object | *required* |
-| min_counts | Minimum number of counts per cell | 0 |
-| max_counts | Maximum number of counts per cell | Infinity |
-| min_genes | Minimum number of genes per cell | 0 |
-| max_genes | Maximum number of genes per cell | Infinity |
-| max_pct_mito | Maximum percentage of mitochondrial genes per cell | 100 |
-| no_symbols | Set to `true` to enable conversion of `var_names` to gene symbols. If enabled, ensemble and entrez IDs can be processed. | true |
+| `id` | The dataset identifier, needs to be unique across datasets | *required* |
+| `input_adata` | Path to the input AnnData object | *required* |
+| `min_counts` | Minimum number of counts per cell | `0` |
+| `max_counts` | Maximum number of counts per cell | `Infinity` |
+| `min_genes` | Minimum number of genes per cell | `0` |
+| `max_genes` | Maximum number of genes per cell | `Infinity` |
+| `max_pct_mito` | Maximum percentage of mitochondrial genes per cell | `100` |
+| `no_symbols` | Set to `true` to enable conversion of `var_names` to gene symbols. If enabled, ensemble and entrez IDs can be processed. | `false` |
 
 Cell filtering will be handled by the pipeline if the respective columns are specified. If filtering has been done before, the columns can be omitted.
 
