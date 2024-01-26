@@ -59,7 +59,9 @@ adata = ad.concat(adata_list, join="outer")
 ```
 
 ## Seurat format
-This section will be added soon.
+Seurat objects are supported by the pipeline. 
+Just make sure to have the required metadata columns available in the object and save it as an `.rds`/`.RDS` file.
+The dataset will be converted to an AnnData file in the beginning of the pipeline. 
 
 # Formatting the metadata
 
