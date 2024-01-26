@@ -67,9 +67,8 @@ Other types might be supported too.
 
 # Formatting the metadata
 
-In order to make the AnnData file usable with SIMBA🦁, the following metadata needs to be included:
+In order to make the dataset usable with SIMBA🦁, the following metadata needs to be included:
 
-The following metadata fields are required:
 | Field | Description | Axis | Default |
 | --- | --- | --- | --- |
 | `batch` | Batch identifier, for integration | obs | *required* |
