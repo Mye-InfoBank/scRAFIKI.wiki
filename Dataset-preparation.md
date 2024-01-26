@@ -54,7 +54,7 @@ for sample_name in tqdm(sample_names):
 You might need to concat the single anndata objects afterwards:
 
 ```python
-adata = ad.concat(adata_list, join="outer")
+adata = ad.concat(adata_list)
 
 ```
 
