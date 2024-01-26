@@ -10,7 +10,7 @@ The samplesheet is a csv file with the following column names as header:
 | Column | Description | Default |
 | --- | --- | --- |
 | `id` | The dataset identifier, needs to be unique across datasets | *required* |
-| `input_adata` | Path to the input AnnData object | *required* |
+| `input_adata` | Path to the input AnnData (`.h5ad`) file | *required* |
 | `min_counts` | Minimum number of counts per cell | `0` |
 | `max_counts` | Maximum number of counts per cell | `Infinity` |
 | `min_genes` | Minimum number of genes per cell | `0` |
