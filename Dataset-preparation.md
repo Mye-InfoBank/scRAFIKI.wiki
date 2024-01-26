@@ -1,10 +1,20 @@
 # Converting various data formats to AnnData (h5ad)
 ## MTX format
 
-This section assumes that you have got these files (names can differ):
-- `matrix.mtx` : containing the gene expression matrix
-- `features.tsv` : containing the gene names and counts
-- `barcodes.tsv` : containing the barcodes of the cells
+This section assumes that you have got a directory structure like this:
+```
+<dataset dir>
+├── sample1
+│   ├── matrix.mtx
+│   ├── barcodes.tsv
+│   └── features.tsv
+├── sample2
+│   ├── matrix.mtx
+│   ├── barcodes.tsv
+│   └── features.tsv
+└── ...
+```
+If your directory structure differs (e.g. different file names), please adjust the code accordingly.
 
 This format can be converted to AnnData using the following function:
 
@@ -52,20 +62,6 @@ for sample_name in sample_names:
 
     adata_list.append(single_adata)
 ```
-This assumes that you have a directory structure like this:
-```
-<dataset dir>
-├── sample1
-│   ├── matrix.mtx
-│   ├── barcodes.tsv
-│   └── features.tsv
-├── sample2
-│   ├── matrix.mtx
-│   ├── barcodes.tsv
-│   └── features.tsv
-└── ...
-```
-If your directory structure differs, please adjust the code accordingly.
 
 You might need to concat the single anndata objects afterwards:
 
