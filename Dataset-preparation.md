@@ -22,6 +22,7 @@ This format can be converted to AnnData using the following function:
 import anndata as ad
 import pandas as pd
 import scanpy as sc
+import os
 
 def load_mtx(mtx_path: str, barcodes_path: str, features_path: str, sample_name: str | None = None) -> ad.AnnData:
     adata = sc.read_mtx(mtx_path).transpose()
