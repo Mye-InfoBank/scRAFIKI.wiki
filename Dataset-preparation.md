@@ -37,7 +37,7 @@ sample_names = os.listdir(<dataset dir>)
 
 adata_list = []
 
-for sample_name in tqdm(sample_names[:2]):
+for sample_name in tqdm(sample_names):
     sample_dir = os.path.join(data_path, sample_name)
 
     matrix_path = os.path.join(sample_dir, "matrix.mtx")
