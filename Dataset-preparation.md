@@ -33,12 +33,13 @@ The function can be used like this:
 
 ```python
 
-sample_names = os.listdir(<dataset dir>)
+dataset_dir = <dataset dir>
+sample_names = os.listdir(dataset_dir)
 
 adata_list = []
 
 for sample_name in sample_names:
-    sample_dir = os.path.join(data_path, sample_name)
+    sample_dir = os.path.join(dataset_dir, sample_name)
 
     matrix_path = os.path.join(sample_dir, "matrix.mtx")
     barcodes_path = os.path.join(sample_dir, "barcodes.tsv")
