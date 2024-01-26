@@ -1,1 +1,1 @@
-If anything remains unclear, feel free to [open a GitHub issue](https://github.com/Mye-InfoBank/SIMBA/issues/new/choose) :)
+If anything remains unclear, feel free to [open a GitHub issue](https://github.com/Mye-InfoBank/SIMBA/issues/new/choose) 🦁
