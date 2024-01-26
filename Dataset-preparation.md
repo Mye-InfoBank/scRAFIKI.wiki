@@ -62,6 +62,7 @@ adata = ad.concat(adata_list)
 `RDS` files (`*.rds`, `*.RDS`) are supported by the pipeline. The conversion to `h5ad` is done via the R `SingleCellExperiment` type, so it is essential that the [Seurat `as.SingleCellExperiment`](https://satijalab.org/seurat/reference/as.singlecellexperiment) can be applied to the object. Known working types are:
 - `SingleCellExperiment`
 - `Seurat object`
+
 Other types might be supported too.
 
 # Formatting the metadata
