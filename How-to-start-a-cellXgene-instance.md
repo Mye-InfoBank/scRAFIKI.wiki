@@ -56,6 +56,6 @@ services:
 ```
 
 # Starting the setup
-The services can be started using `docker-compose up -d` from within the directory in which the docker-compose.yml is located.
+The services can be started using `docker compose up -d` (or `docker-compose up -d` on older versions) from within the directory in which the docker-compose.yml is located.
 If you navigate to `localhost:<port>` in your browser, you can now find the running instance of cellxgene (the port here has to be adapted depending on step 3 above). Right now, you can only access it from the local machine or within your VPN in case you run with a HPC.
 If you want to export this instance publicly, you will most likely talk to your local IT support about how this is handled in your lab.
