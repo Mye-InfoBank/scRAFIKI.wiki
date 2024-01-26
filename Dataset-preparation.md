@@ -58,10 +58,11 @@ adata = ad.concat(adata_list)
 
 ```
 
-## Seurat format
-Seurat objects are supported by the pipeline. 
-Just make sure to have the required metadata columns available in the object and save it as an `.rds`/`.RDS` file.
-The dataset will be converted to an AnnData file in the beginning of the pipeline. 
+## Coming from R
+`RDS` files (`*.rds`, `*.RDS`) are supported by the pipeline. The conversion to `h5ad` is done via the R `SingleCellExperiment` type, so it is essential that the [Seurat `as.SingleCellExperiment`](https://satijalab.org/seurat/reference/as.singlecellexperiment) can be applied to the object. Known working types are:
+- `SingleCellExperiment`
+- `Seurat object`
+Other types might be supported too.
 
 # Formatting the metadata
 
