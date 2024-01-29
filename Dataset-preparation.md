@@ -50,6 +50,10 @@ sample_names = os.listdir(dataset_dir)
 adata_list = []
 
 for sample_name in sample_names:
+    if sample_name.startswith("."):
+        # Ignore hidden directories, such as the apple ".DS_Store" directory
+        continue
+
     sample_dir = os.path.join(dataset_dir, sample_name)
 
     matrix_path = os.path.join(sample_dir, "matrix.mtx")
