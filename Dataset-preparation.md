@@ -66,12 +66,14 @@ for sample_name in sample_names:
     single_adata.var_names_make_unique()
 
     adata_list.append(single_adata)
+
+adata = ad.concat(adata_list)
 ```
 
-You might need to concat the single anndata objects afterwards:
+The anndata object can then be saved to disk like this:
 
 ```python
-adata = ad.concat(adata_list)
+adata.write_h5ad("<path>")
 ```
 
 ## Coming from R
@@ -80,6 +82,11 @@ adata = ad.concat(adata_list)
 - `Seurat object`
 
 Other types might be supported too.
+
+# Performing Quality control
+We recommend the following guides:
+- [Single cell best practices (python)](https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html#filtering-low-quality-reads)
+- [Single cell RNA-seq data analysis with R](https://nbisweden.github.io/excelerate-scRNAseq/session-qc/Quality_control.html)
 
 # Formatting the metadata
 
