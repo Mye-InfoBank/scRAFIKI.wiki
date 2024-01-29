@@ -88,6 +88,8 @@ We recommend the following guides:
 - [Single cell best practices (python)](https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html#filtering-low-quality-reads)
 - [Single cell RNA-seq data analysis with R](https://nbisweden.github.io/excelerate-scRNAseq/session-qc/Quality_control.html)
 
+Keep in mind that doublet detection and ambient RNA removal are handled by SIMBA🦁. Also, you can intermediately normalize the expression data, but the input to SIMBA🦁 needs to be raw counts.
+
 # Formatting the metadata
 
 In order to make the dataset usable with SIMBA🦁, the following metadata needs to be included:
