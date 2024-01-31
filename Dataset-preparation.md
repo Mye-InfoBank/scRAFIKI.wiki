@@ -104,10 +104,10 @@ In order to make the dataset usable with SIMBA🦁, the following metadata needs
 | `tissue` | The tissue type | obs | *required* |
 
 Some additional information:
-- Patient and batch identifiers will be prepended with the dataset identifier by the pipeline to ensure uniqueness.
+- Patient and batch identifiers will be prepended with the dataset identifier by SIMBA🦁 to ensure uniqueness.
 - Only alphanumeric characters and underscores are allowed for all metadata fields.
 - The first character must be a letter.
-- All additional metadata columns will be discarded.
+- All additional metadata columns will be discarded by SIMBA🦁.
 
 ## Batch annotation
 Batch annotation  plays an important role since it will limit the corrections performed on the datasets.
