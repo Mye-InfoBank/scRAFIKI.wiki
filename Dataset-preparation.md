@@ -130,6 +130,9 @@ The following fields will be ignored by SIMBA🦁:
 * `adata.obsm`
 * `adata.varm`
 * `adata.obsp`
+* `adata.layers`
+
+
 Additionally, only the index of `adata.var` will be used. If possible, use gene symbols. If no gene symbols are easily available, make sure to set the `no_symbols` parameter to `true` for the specific dataset.
 
 
