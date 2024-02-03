@@ -90,8 +90,12 @@ We recommend the following guides:
 
 Keep in mind that doublet detection and ambient RNA removal are handled by SIMBA🦁. Also, you can intermediately normalize the expression data, but the input to SIMBA🦁 needs to be raw counts.
 
-# Formatting the metadata
+# Formatting the anndata object
 
+## Counts
+`adata.X` should contain raw counts. Also it is recommended to use a [scipy sparse matrix format](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_matrix.html).
+
+## Metadata
 In order to make the dataset usable with SIMBA🦁, the following metadata needs to be included:
 
 | Field | Description | Axis | Default |
@@ -109,7 +113,7 @@ Some additional information:
 - The first character must be a letter.
 - All additional metadata columns will be discarded by SIMBA🦁.
 
-## Batch annotation
+### Batch annotation
 Batch annotation  plays an important role since it will limit the corrections performed on the datasets.
 Given a dataset, a batch is defined as the group of samples that:
 
@@ -119,10 +123,14 @@ Given a dataset, a batch is defined as the group of samples that:
 
 Given these informations, a dataset containing e.g. samples coming from healthy individuals, samples coming from tumor tissue and TILs-enriched tumor samples will need to be divided in 3 batches.
 
-
-
-
-
+## Other fields
+The following fields will be ignored by SIMBA🦁:
+* `adata.raw`
+* `adata.uns`
+* `adata.obsm`
+* `adata.varm`
+* `adata.obsp`
+Additionally, only the index of `adata.var` will be used. If possible, use gene symbols. If no gene symbols are easily available, make sure to set the `no_symbols` parameter to `true` for the specific dataset.
 
 
 
