@@ -8,6 +8,8 @@ CELLxGENE is a comprehensive toolkit designed for scientists exploring single-ce
 For our *SIMBA* (Single-cell Integration Methods for Big Atlases) project, we have curated two atlases that we invite you to explore using the CELLxGENE tool. You can access and analyze these atlases here: 
 - [IBD](https://exbio.wzw.tum.de/ibd_atlas/)
 - [Breast cancer](https://exbio.wzw.tum.de/brca_atlas/)
+- [Lung cancer](https://exbio.wzw.tum.de/lung_atlas/)
+- [Head and neck cancer](https://exbio.wzw.tum.de/hnc_atlas/)
 
 # User interface
 ![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/4fdda432-05c0-42cd-9829-d212535f442b)
