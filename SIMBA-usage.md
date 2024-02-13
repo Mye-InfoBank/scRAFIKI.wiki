@@ -17,6 +17,7 @@ The samplesheet is a csv file with the following column names as header:
 | `max_genes` | Maximum number of genes per cell | `Infinity` |
 | `max_pct_mito` | Maximum percentage of mitochondrial genes per cell | `100` |
 | `no_symbols` | Set to `true` to enable conversion of `var_names` to gene symbols. If enabled, ensemble and entrez IDs can be processed. | `false` |
+| `transfer` | Perform integration using the transfer learning method `scArches` | `false` |
 
 Cell filtering will be handled by the pipeline if the respective columns are specified. If filtering has been done before, the columns can be omitted.
 
