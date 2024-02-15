@@ -82,6 +82,20 @@ This feature enables the identification of marker genes specific to selected pop
 
 ![image](https://github.com/Mye-InfoBank/SIMBA/assets/120317620/d9f9a02e-becb-42b8-8808-e6e9fe27bd6a)
 
+## Creating new categories
+- create a new category and name it
+- add all labels inside the category without assigning any clusters: they should contain 0 cells
+- create the subclusters of cells corresponding to the labels individually
+- assign the selected subluster 
+
+<img src="https://github.com/Mye-InfoBank/SIMBA/assets/120317620/aaa6c06d-acad-43f5-b6a9-104f5a4509de" alt="image" width="600" height="auto"><br>
+<img src="https://github.com/Mye-InfoBank/SIMBA/assets/120317620/93dce877-1941-44b5-9518-3ef23476ad02" alt="image" width="600" height="auto"><br> 
+
+Here we selected genes of our choice for a better visualisation of the distribution.
+If you want to replicate this, you can select the cluster for your gene by adding them as gene and clipping the values, so the null values won't be included and subset them.
+
+<img src="https://github.com/Mye-InfoBank/SIMBA/assets/120317620/5c10365c-6000-4fac-ad96-1e2e78ddda2e" alt="image" width="400" height="auto">
+
 # Reference Material
 If these functionalities have sparked your interest, we recommend exploring the official CELLxGENE website and engaging with the tutorials. This will provide you with a comprehensive understanding of the tool's capabilities for your single-cell analysis.
 
