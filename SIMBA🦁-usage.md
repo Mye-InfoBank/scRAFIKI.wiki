@@ -35,6 +35,12 @@ Cell filtering will be handled by the pipeline if the respective columns are spe
 | `benchmark_hvgs` | Number of highly variable genes to use for scIB benchmarking. Benchmarking will only be executed, if a positive value is set. | `0` |
 | `integration_hvgs` | Number of highly variable genes to use for integrations. | `6000` |
 | `normalization_method` | Method to use for normalizing count values. Can be one out of: `raw` (no normalization), `scTransform`, `log_total`, `pearson_residuals` | `log_total` |
+| `min_cells` | Minimum number of cells that a gene needs to be expressed in so that it will be included in the pipeline output | `10` |
+| `decontX` | Perform ambient RNA removal using decontX | `true` |
+| `has_extended` | Set to `true` if any of the datasets has the `transfer` option activated in the samplesheet | `false` |
+| `has_celltypes` | Set to false if none of the input datasets has annotations in the `cell_type` metadata field | `true` |
+| `custom_metadata` | Custom metadata fields that should be passed through the pipeline - if not present in all datasets, `Unknown` will be used as a filler | `[]` |
+| `custom_hvgs` | Can be used to manually add genes to the automated selection of highly variable genes | `[]` |
 | `publish_mode` | Defines if the output files are copied (`copy`) or symlinked (`symlink`) | `symlink` |
 | `max_cpus` | Maximum number of CPUs to use | `60` |
 | `max_memory` | Maximum amount of memory to use | `300.GB` |
