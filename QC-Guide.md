@@ -40,7 +40,8 @@ sc.pl.scatter(adata, x='total_counts', y='n_genes_by_counts', color='pct_counts_
 
 > Have a look at this figure with the chosen thresholds (red line) for your manual thresholding (also from Luecken and Theis, 2019):
 
-![Link to explanatory figure for QC threshholding.](https://www.embopress.org/cms/10.15252/msb.20188746/asset/1bd082a4-169f-4878-9161-5cab859d983c/assets/graphic/msb188746-fig-0002-m.png)
+![Link to explanatory figure for QC threshholding.](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/d9a28506-dda9-4591-bdc2-decf25438e24)
+
 
 > look at the histplots to remove outliers (you can subset your data to 'zoom in').
 
@@ -100,8 +101,11 @@ If not --> correction
 #### scatter after filtering
 
 ![scatterplot_mitos_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/d8b3dfd8-fd89-4117-afd5-b9cbb829d65f)
+
 Cells with low gene counts or small library size do not all have high mitochondrial gene fraction --> not necessarily dying or low quality cells.
+
 ![scatterplot_log_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e09a5a75-101b-477b-be5d-86a50977b853)
+
 This is even more visible in the log plot. For us this looks like our dataset is ready for the SIMBA🦁 pipeline!
 
 ## Automated approach for several datasets or large ones (based on Heumos et al. 2023 and Germain et al., 2020)
