@@ -26,7 +26,8 @@ sc.pl.violin(adata, ['n_genes_by_counts', 'total_counts', 'pct_counts_mt'], jitt
 ```
 #### Example histogram of violin plots:
 
-!['hist_total_count'](violin_plots.png)
+![violin_plots](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/7a786e5f-f430-4840-8a26-1e1f1f4a5879)
+
 
 Also plot scatter plot of all 3 covariates together as you want to consider them jointly:
 ```python
@@ -34,8 +35,8 @@ sc.pl.scatter(adata, x='total_counts', y='n_genes_by_counts', color='pct_counts_
 ```
 #### Example histogram of joint scatter plot and log version:
 
-!['hist_total_count'](scatterplot_mitos_lines.png)
-!['hist_total_count'](log_scatter_mitos_lines.png)
+![scatterplot_mitos_lines](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/a9d1af0f-370b-472e-8e6a-179ef0fc471b)
+![log_scatter_mitos_lines](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e9b94f2a-d4a6-4158-839c-34649625ca64)
 
 > Have a look at this figure with the chosen thresholds (red line) for your manual thresholding (also from Luecken and Theis, 2019):
 
@@ -51,27 +52,27 @@ plt.show()
 ```
 #### Example histogram of total counts and 'zoom' into counts below 3000
 
-!['hist_total_count'](hist_total_count.png)
-!['hist_total_count_zoom'](hist_total_count_below_3000.png)
+![hist_total_count](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e22df34d-4cb4-4250-ba60-58365b464e62)
+![hist_total_count_below_3000](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/da7e5aaa-0347-4b61-9130-ca04b2ed241a)
 
 You can also have a look on the log distribution of your counts, as expression data can be havily skewed (lots of zeros) and to stabilize variation within groups.
 
 #### Example histogram of log total counts and proportion of cell types
 
-!['hist_total_count'](log_n_counts.png)
-!['hist_total_count'](pops_log_counts.png)
+![log_n_counts](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/9c108cd0-0a53-436a-b2a9-f6100c73a22a)
+![pops_log_counts](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/6b955ea5-f755-4fcd-90ad-1a47437ac64b)
 
 >Link to figure in Paper showing as well exclusion of populations depending on thresholds
 
 #### Example histogram of feature counts and 'zoom' into counts below 2000
 
-!['hist_gene_count'](hist_genes_count.png)
-!['hist_gene_count_zoom'](hist_genes_count_below_2000.png)
+![hist_genes_count](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/a8f9c5a0-3401-4cfc-bbd1-802fbe786c8f)
+![hist_genes_count_below_2000](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/88889187-76a6-4aa1-b9fa-2ae9771e2f97)
 
 #### Example histogram of log feature counts and proportion of cell types
 
-!['hist_total_count'](log_gene_counts.png)
-!['hist_total_count'](log_gene_counts_pops.png)
+![log_gene_counts](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/b7e40220-ccdc-47df-b70f-3fb1c240affd)
+![log_gene_counts_pops](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/39b73135-5b74-4dc9-9e62-56e9f2dad3a5)
 
 ### 3. Filter with manually set thresholds
 Then perform QC filtering (e.g. filtering out cells with > 20 % mitochondrial genes, cells with less than 370 genes and less than 2300 total counts and genes expressed in less than 2 samples):
@@ -98,9 +99,9 @@ If not --> correction
 
 #### scatter after filtering
 
-!['hist_total_count'](scatterplot_mitos_after_filter.png)
+![scatterplot_mitos_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/d8b3dfd8-fd89-4117-afd5-b9cbb829d65f)
 Cells with low gene counts or small library size do not all have high mitochondrial gene fraction --> not necessarily dying or low quality cells.
-!['hist_total_count'](scatterplot_log_after_filter.png)
+![scatterplot_log_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e09a5a75-101b-477b-be5d-86a50977b853)
 This is even more visible in the log plot. For us this looks like our dataset is ready for the SIMBA pipeline!
 
 ## Automated approach for several datasets or large ones (based on Heumos et al. 2023 and Germain et al., 2020)
@@ -173,7 +174,8 @@ p1 = sc.pl.scatter(adata, "total_counts", "n_genes_by_counts", color="pct_counts
 #### populations after filtering - fixed MAD vs manual approach:
 
 To compare our manual thresholding with the MAD generalized thresholding, we plotted all population and covariates subplots together:
-!['hist_total_count'](all_pops_MADvsmanual.png)
+![all_pops_MADvsmanual](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e9306bd0-6908-4a65-8bac-06b9ff38b6eb)
+
 The MAD version excluded more cells based on their gene counts while we excluded more cells based on the total counts. Still, both methods did not exclude a single cell type entirely or even reduced it dramatically - in this example both methods are quite comparable.
 
     Total number of cells: 25673
