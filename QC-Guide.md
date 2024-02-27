@@ -102,7 +102,7 @@ If not --> correction
 ![scatterplot_mitos_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/d8b3dfd8-fd89-4117-afd5-b9cbb829d65f)
 Cells with low gene counts or small library size do not all have high mitochondrial gene fraction --> not necessarily dying or low quality cells.
 ![scatterplot_log_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e09a5a75-101b-477b-be5d-86a50977b853)
-This is even more visible in the log plot. For us this looks like our dataset is ready for the SIMBA pipeline!
+This is even more visible in the log plot. For us this looks like our dataset is ready for the SIMBA🦁 pipeline!
 
 ## Automated approach for several datasets or large ones (based on Heumos et al. 2023 and Germain et al., 2020)
 
