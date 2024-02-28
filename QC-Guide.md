@@ -48,10 +48,10 @@ sc.pl.scatter(adata, x='total_counts', y='n_genes_by_counts', color='pct_counts_
 ```python
 p1 = sns.histplot(adata.obs['total_counts'])
 plt.show()
-p3 = sns.histplot(adata.obs['total_counts'][adata.obs['total_counts']<4000], bins = 40)
+p3 = sns.histplot(adata.obs['total_counts'][adata.obs['total_counts']<2000], bins = 40)
 plt.show()
 ```
-#### Example histogram of total counts and 'zoom' into counts below 3000
+#### Example histogram of total counts and 'zoom' into counts below 2000
 
 ![hist_total_count](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e22df34d-4cb4-4250-ba60-58365b464e62)
 ![hist_total_count_below_3000](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/da7e5aaa-0347-4b61-9130-ca04b2ed241a)
@@ -76,7 +76,7 @@ You can also have a look on the log distribution of your counts, as expression d
 ![log_gene_counts_pops](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/39b73135-5b74-4dc9-9e62-56e9f2dad3a5)
 
 ### 3. Filter with manually set thresholds
-Then perform QC filtering (e.g. filtering out cells with > 20 % mitochondrial genes, cells with less than 370 genes and less than 2300 total counts and genes expressed in less than 2 samples):
+Then perform QC filtering (e.g. filtering out cells with > 20 % mitochondrial genes, cells with less than 370 genes and less than 1350 total counts and genes expressed in less than 2 samples):
 
 ```python
 print(f'Total number of cells: {adata.n_obs}')
@@ -88,7 +88,7 @@ print(f'Number of cells after MT filter: {adata.n_obs}')
 sc.pp.filter_cells(adata, min_genes = 370)
 print(f'Number of cells after gene filter: {adata.n_obs}')
 
-sc.pp.filter_cells(adata, min_counts=2300)
+sc.pp.filter_cells(adata, min_counts=1350)
 print(f'Number of cells after count filter: {adata.n_obs}')
 
 sc.pp.filter_genes(adata, min_cells=2)
