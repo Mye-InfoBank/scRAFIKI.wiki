@@ -11,6 +11,7 @@ The pipeline can roughly be structured in 6 sections:
 - Doublet detection
 - Metadata generation
 - Count treatment
+
 These sections will be described in detail below.
 
 
