@@ -1,7 +1,7 @@
 # Perfoming QC on AnnData
 ## Introduction
 
-This wiki aims to be a generalized QC guide for all scRNA seq datasets. It starts with your generated or downloaded read/count matrix with your added metadata. The goal is to filter out bad quality samples, without filtering out rare populations of cells. The usual covariates analyzed for this purpose are percentage of counts from mitochondrial genes, number of genes (features) per barcode, number of total counts (library size/count depth) per barcode. The step before filtering your dataset is to find meaningfull thresholds to exclude outliers. One approach well suited for small datasets is the manual approach via visual outlier search. For larger datasets or several ones it is advised to use an automated approach based on the median absolute deviations within the distribution of the chosen covariates. We also use the term 'barcode' instead of cell following the example of several publications of the Theis lab, as a barcode may mistakenly tag multiple cells (doublet) or may not tag any cells (empty droplet/well) (Luecken and Theis, 2019).
+This wiki aims to be a generalized QC guide for all scRNA seq datasets. It starts with your generated or downloaded read/count matrix with your added metadata. The goal is to filter out bad quality samples, without filtering out rare populations of cells. The usual covariates analyzed for this purpose are percentage of counts from mitochondrial genes, number of genes (features) per barcode, number of total counts (library size/count depth) per barcode. The step before filtering your dataset is to find meaningfull thresholds to exclude outliers. One approach well suited for small datasets is the manual approach via visual outlier search. For larger datasets or several ones it is advised to use an automated approach based on the median absolute deviations within the distribution of the chosen covariates. We also use the term 'barcode' instead of cell following the example of several publications of the Theis lab, as a barcode may mistakenly tag multiple cells (doublet) or may not tag any cells (empty droplet/well) [Current best practices in single‐cell RNA‐seq analysis: a tutorial (Luecken and Theis, 2019)](https://doi.org/10.15252/msb.20188746).
 
 >See [Current best practices in single‐cell RNA‐seq analysis: a tutorial (Luecken and Theis, 2019)](https://doi.org/10.15252/msb.20188746) for examples on the meaning of high or low values in either of the covariates and a good overview on how to perform QC in the paragraph 'quality control' on page 3.
 
@@ -11,7 +11,7 @@ This wiki aims to be a generalized QC guide for all scRNA seq datasets. It start
 - label mitochondrial (mt) genes
 - use scanpy [calculate_qc_metrics](https://scanpy.readthedocs.io/en/stable/generated/scanpy.pp.calculate_qc_metrics.html#scanpy-pp-calculate-qc-metrics:~:text=Edit%20on%20GitHub-,scanpy.pp.calculate_qc_metrics,-%EF%83%81) function
 
-> The first step is to calculate the QC covariates e.g. using the scanpy function 'calculate_qc_metrics', which can also calculate the proportions of counts for specific gene populations. setting log1p to True also logtransformes the counts and saves them into a new column in obs. It can be beneficial to look at the log values to identify if your data might be multimodal.
+> The first step is to calculate the QC covariates e.g. using the scanpy function 'calculate_qc_metrics', which can also calculate the proportions of counts for specific gene populations. setting log1p to True also logtransformes the counts and saves them into a new column in obs.
 
 ```python
 adata.var['mt'] = adata.var_names.str.startswith('MT-')
@@ -19,7 +19,12 @@ sc.pp.calculate_qc_metrics(adata, qc_vars=['mt'], percent_top=None, log1p=True, 
 ```
 
 ### 2. Visualization of data
-To visualize your data before filtering you can plot violin plots of the three covariates:
+
+- violin plots of covariates
+- histograms of feature count and total counts
+- scatter plot of all covariates
+
+>To visualize your data before filtering you can plot violin plots of the three covariates:
 
 ```python
 sc.pl.violin(adata, ['n_genes_by_counts', 'total_counts', 'pct_counts_mt'], jitter=0.4, multi_panel=True)
@@ -29,7 +34,8 @@ sc.pl.violin(adata, ['n_genes_by_counts', 'total_counts', 'pct_counts_mt'], jitt
 ![violin_plots](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/7a786e5f-f430-4840-8a26-1e1f1f4a5879)
 
 
-Also plot scatter plot of all 3 covariates together as you want to consider them jointly:
+>Also have a look at a scatter plot of all 3 covariates together as you want to consider them jointly:
+
 ```python
 sc.pl.scatter(adata, x='total_counts', y='n_genes_by_counts', color='pct_counts_mt')
 ```
@@ -38,7 +44,7 @@ sc.pl.scatter(adata, x='total_counts', y='n_genes_by_counts', color='pct_counts_
 ![scatterplot_mitos_lines](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/a9d1af0f-370b-472e-8e6a-179ef0fc471b)
 ![log_scatter_mitos_lines](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e9b94f2a-d4a6-4158-839c-34649625ca64)
 
-> Have a look at this figure with the chosen thresholds (red line) for your manual thresholding (also from Luecken and Theis, 2019):
+> Have a look at this figure with the chosen thresholds (red line) for your manual thresholding (also from [Current best practices in single‐cell RNA‐seq analysis: a tutorial (Luecken and Theis, 2019)](https://doi.org/10.15252/msb.20188746)):
 
 ![Link to explanatory figure for QC threshholding.](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/d9a28506-dda9-4591-bdc2-decf25438e24)
 
@@ -56,14 +62,18 @@ plt.show()
 ![hist_total_count](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e22df34d-4cb4-4250-ba60-58365b464e62)
 ![hist_total_count_below_3000](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/da7e5aaa-0347-4b61-9130-ca04b2ed241a)
 
-You can also have a look on the log distribution of your counts, as expression data can be havily skewed (lots of zeros) and to stabilize variation within groups.
+> You can also have a look on the log distribution of your counts, as single cell expression data can be heavily skewed (lots of zeros) and to stabilize variation within groups.
 
 #### Example histogram of log total counts and proportion of cell types
 
 ![log_n_counts](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/9c108cd0-0a53-436a-b2a9-f6100c73a22a)
-![pops_log_counts](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/6b955ea5-f755-4fcd-90ad-1a47437ac64b)
 
->Link to figure in Paper showing as well exclusion of populations depending on thresholds
+>As [Germain et al. 2020](https://doi.org/10.1186/s13059-020-02136-7) found out in their study, manual quality controls varies on populations (have a look at the Figure 3 A):
+![population thresholding](https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs13059-020-02136-7/MediaObjects/13059_2020_2136_Fig3_HTML.png?as=webp)
+
+We can confirm this with our example dataset (Zeve_data), but of course cell population information are not available at time of QC. But keep that in mind while looking at your data - you can always come back later and apply a more stringent threshhold.
+
+![pops_log_counts](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/6b955ea5-f755-4fcd-90ad-1a47437ac64b)
 
 #### Example histogram of feature counts and 'zoom' into counts below 2000
 
@@ -76,7 +86,14 @@ You can also have a look on the log distribution of your counts, as expression d
 ![log_gene_counts_pops](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/39b73135-5b74-4dc9-9e62-56e9f2dad3a5)
 
 ### 3. Filter with manually set thresholds
-Then perform QC filtering (e.g. filtering out cells with > 20 % mitochondrial genes, cells with less than 370 genes and less than 1350 total counts and genes expressed in less than 2 samples):
+
+- filter cells with high fraction of mitochondrial genes
+- filter cells with low feature count (not enough genes expressed)
+- filter cells with low total count (not enough reads captured or sequenced)
+- filter cells with too many total counts ( probably doublets, but doublet removal is also handled by SIMBA🦁, so not necessary here)
+- filter genes expressed in only a few cells (optional, SIMBA🦁 will have a threshold of at least 10 cells lateron anyways but over all datasets included for the atlas)
+
+> Perform QC filtering (e.g. filtering out cells with > 20 % mitochondrial genes, cells with less than 370 genes and less than 1350 total counts and genes expressed in less than 2 samples):
 
 ```python
 print(f'Total number of cells: {adata.n_obs}')
@@ -95,20 +112,19 @@ sc.pp.filter_genes(adata, min_cells=2)
 print(f'Number of genes after cell filter: {adata.n_vars}')
 ```
 
-Then look at the plots again --> do they look more uniformely distributed?
-If not --> correction
+> Then look at the plots again --> do they look more uniformely distributed? If not you can adapt your thresholds more accurately.
 
 #### scatter after filtering
 
 ![scatterplot_mitos_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/d8b3dfd8-fd89-4117-afd5-b9cbb829d65f)
 
-Cells with low gene counts or small library size do not all have high mitochondrial gene fraction --> not necessarily dying or low quality cells.
+Here, cells with low gene counts or small library size do not all have high mitochondrial gene fraction --> not necessarily dying or low quality cells.
 
 ![scatterplot_log_after_filter](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e09a5a75-101b-477b-be5d-86a50977b853)
 
 This is even more visible in the log plot. For us this looks like our dataset is ready for the SIMBA🦁 pipeline!
 
-## Automated approach for several datasets or large ones (based on Heumos et al. 2023 and Germain et al., 2020)
+## Automated approach for several datasets or large ones (based on [Heumos et al. 2023](https://doi.org/10.1038/s41576-023-00586-w) and [Germain et al. 2020](https://doi.org/10.1186/s13059-020-02136-7))
 
 ### In Python
 
@@ -116,21 +132,23 @@ To account for the changes in quality between your datasets, a relative approach
 
 >MAD = median(|X_i - median(X)|) with \(X_i\) being the respective QC metric of an observation
 
-The first step in automated QC is the same as in the manual one. Here we will always look at log transformed feature and total counts."A log-transformation is used to improve resolution at small values when type="lower" and to avoid negative thresholds that would be meaningless for a non-negative metric. Furthermore, it is not uncommon for the distribution of library sizes to exhibit a heavy right tail; the log-transformation avoids inflation of the MAD in a manner that might compromise outlier detection on the left tail. (More generally, it makes the distribution seem more normal to justify the 99% rationale mentioned above.) The function will also do the same for the log-transformed number of expressed genes." (Basics of Single-Cell Analysis with Bioconductor, Amezquita, 2021)
+The first step in automated QC is the same as in the manual one. Here we will always look at log transformed feature and total counts.
+
+>"A log-transformation is used to improve resolution at small values when type="lower" and to avoid negative thresholds that would be meaningless for a non-negative metric. Furthermore, it is not uncommon for the distribution of library sizes to exhibit a heavy right tail; the log-transformation avoids inflation of the MAD in a manner that might compromise outlier detection on the left tail. (More generally, it makes the distribution seem more normal to justify the 99% rationale mentioned above.) The function will also do the same for the log-transformed number of expressed genes." ([Orchestrating single-cell analysis with Bioconductor, Amezquita, 2021](https://doi.org/10.1038/s41592-019-0654-x))
 
 ```python
 adata.var["mt"] = adata.var_names.str.startswith("MT-")
 sc.pp.calculate_qc_metrics(adata, qc_vars=["mt"], inplace=True, percent_top=[20],log1p=True)
 ```
 
->"An important risk  of excluding cells on the basis of their distance from the whole distribution of cells on  some properties (e.g., library size) is that these properties tend to have different distributions across subpopulations. As a result, thresholds in terms of number of MADs from  the whole distribution can lead to strong biases against certain subpopulations" (Germain et al. 2020) They found that a "relatively mild filtering provided a good trade-off, often leading to high clustering performance while retaining most of the cells in each subpopulation". "The default set of filters excludes cells that are outliers according to at least two of the following thresholds:" 
+>"An important risk  of excluding cells on the basis of their distance from the whole distribution of cells on  some properties (e.g., library size) is that these properties tend to have different distributions across subpopulations. As a result, thresholds in terms of number of MADs from  the whole distribution can lead to strong biases against certain subpopulations" ([Germain et al. 2020](https://doi.org/10.1186/s13059-020-02136-7)) They found that a "relatively mild filtering provided a good trade-off, often leading to high clustering performance while retaining most of the cells in each subpopulation" and they defined the following default set of filters in which cells are excluded if they are outliers in at least 2:
 
 - log10_total_counts >2.5 MADs or <5 MADs, 
 - log10_total_features >2.5MADs or <5MADs,
 - pct_counts_in_top_20_features > or <5MADs,
 - pct_counts_Mt >2.5 MADs and >8%.
 
->They also found that "Removal of ribosomal genes robustly reduced the quality of the clustering, suggesting that they represent real biological differences between subpopulations. Removing mitochondrial genes and restricting to protein-coding genes had a very mild impact."
+>They also found that "Removal of ribosomal genes robustly reduced the quality of the clustering, suggesting that they represent real biological differences between subpopulations. Removing mitochondrial genes and restricting to protein-coding genes had a very mild impact."([Germain et al. 2020](https://doi.org/10.1186/s13059-020-02136-7))
 
 Then define the function 'is_outlier':
 
@@ -180,7 +198,8 @@ p1 = sc.pl.scatter(adata, "total_counts", "n_genes_by_counts", color="pct_counts
 To compare our manual thresholding with the MAD generalized thresholding, we plotted all population and covariates subplots together:
 ![all_pops_MADvsmanual](https://github.com/Mye-InfoBank/SIMBA/assets/52698566/e9306bd0-6908-4a65-8bac-06b9ff38b6eb)
 
-The MAD version excluded more cells based on their gene counts while we excluded more cells based on the total counts. Still, both methods did not exclude a single cell type entirely or even reduced it dramatically - in this example both methods are quite comparable.
+The MAD version excluded more cells based on their gene counts while we excluded more cells based on the total counts. Still, both methods did not exclude a cell type entirely or even reduced it dramatically - in this example both methods are quite comparable.
+
 
     Total number of cells: 25673
     Total number of genes: 36610
@@ -193,9 +212,10 @@ manual:
     Number of genes after cell filter: 26632
 
 MAD:
+
     Number of cells after MT filter: 20067 
     Number of cells after filtering of low quality cells: 18221
 
 ### automated visually aided threshholding with shiny
 
-For a even more generalized and easier approach, we develloped a UI where you can upload your dataset and median and MADs are calculated and visualized by lines in a plot for each covariate. This way you can use the best fitting MAD threshold for your data for each covariate without having to rely on trial-and-error and potentially excluding a population. We based this idea on 'pipeComp, a general framework for the evaluation of computational pipelines, reveals performant single cell RNA-seq preprocessing tools' (Germain et al 2020). ['Link to Shiny']()
+For a even more generalized and easier approach, we developed a UI where you can upload your dataset and median and MADs are calculated and visualized by lines in a plot for each covariate. This way you can use the best fitting MAD threshold for your data for each covariate without having to rely on trial-and-error and potentially excluding a population. We based this idea on 'pipeComp, a general framework for the evaluation of computational pipelines, reveals performant single cell RNA-seq preprocessing tools' ([Germain et al. 2020](https://doi.org/10.1186/s13059-020-02136-7)). ['Link to Shiny'](https://exbio.wzw.tum.de/simba-qc/)
