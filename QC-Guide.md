@@ -216,6 +216,6 @@ MAD:
     Number of cells after MT filter: 20067 
     Number of cells after filtering of low quality cells: 18221
 
-### automated visually aided threshholding with shiny
+### Automated visually aided thresholding with shiny
 
 For a even more generalized and easier approach, we developed a UI where you can upload your dataset and median and MADs are calculated and visualized by lines in a plot for each covariate. This way you can use the best fitting MAD threshold for your data for each covariate without having to rely on trial-and-error and potentially excluding a population. We based this idea on 'pipeComp, a general framework for the evaluation of computational pipelines, reveals performant single cell RNA-seq preprocessing tools' ([Germain et al. 2020](https://doi.org/10.1186/s13059-020-02136-7)). ['Link to Shiny'](https://exbio.wzw.tum.de/simba-qc/)
