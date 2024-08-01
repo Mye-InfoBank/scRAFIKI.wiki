@@ -3,7 +3,7 @@ This document will guide you through the process of running an instance of cellx
 # Prerequisites
 - [Docker](https://docs.docker.com/engine/install/)
 - [docker compose](https://docs.docker.com/compose/) (which comes bundled with the base docker installation since 2023)
-- a `.h5ad` file which has been created using SIMBA🦁 (other `.h5ad` files also supported) 
+- a `.h5ad` file which has been created using scRAFIKI (other `.h5ad` files also supported) 
 
 # Docker configuration
 The docker setup only requires a single `docker-compose.yml` file. It references an image that comes with all dependencies pre-installed.
