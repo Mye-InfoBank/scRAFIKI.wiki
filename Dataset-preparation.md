@@ -87,9 +87,9 @@ Other types might be supported too.
 We recommend the following guides:
 - [Single cell best practices (python)](https://www.sc-best-practices.org/preprocessing_visualization/quality_control.html#filtering-low-quality-reads)
 - [Single cell RNA-seq data analysis with R](https://nbisweden.github.io/excelerate-scRNAseq/session-qc/Quality_control.html)
-- [Our own QC guide](https://github.com/Mye-InfoBank/SIMBA/wiki/QC-Guide)
+- [Our own QC guide](https://github.com/Mye-InfoBank/scRAFIKI/wiki/QC-Guide)
 
-Keep in mind that doublet detection and ambient RNA removal are handled by SIMBA🦁. Also, you can intermediately normalize the expression data, but the input to SIMBA🦁 needs to be raw counts.
+Keep in mind that doublet detection and ambient RNA removal are handled by scRAFIKI. Also, you can intermediately normalize the expression data, but the input to scRAFIKI needs to be raw counts.
 
 # Formatting the anndata object
 
@@ -97,7 +97,7 @@ Keep in mind that doublet detection and ambient RNA removal are handled by SIMBA
 `adata.X` should contain raw counts. Also it is recommended to use a [scipy sparse matrix format](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.csr_matrix.html).
 
 ## Metadata
-In order to make the dataset usable with SIMBA🦁, the following metadata needs to be included:
+In order to make the dataset usable with scRAFIKI, the following metadata needs to be included:
 
 | Field | Description | Axis | Default |
 | --- | --- | --- | --- |
@@ -109,10 +109,10 @@ In order to make the dataset usable with SIMBA🦁, the following metadata needs
 | `tissue` | The tissue type | obs | *required* |
 
 Some additional information:
-- Patient and batch identifiers will be prepended with the dataset identifier by SIMBA🦁 to ensure uniqueness.
+- Patient and batch identifiers will be prepended with the dataset identifier by scRAFIKI to ensure uniqueness.
 - Only alphanumeric characters and underscores are allowed for all metadata fields.
 - The first character must be a letter.
-- All additional metadata columns will be discarded by SIMBA🦁.
+- All additional metadata columns will be discarded by scRAFIKI.
 
 ### Batch annotation
 Batch annotation  plays an important role since it will limit the corrections performed on the datasets.
@@ -125,7 +125,7 @@ Given a dataset, a batch is defined as the group of samples that:
 Given these informations, a dataset containing e.g. samples coming from healthy individuals, samples coming from tumor tissue and TILs-enriched tumor samples will need to be divided in 3 batches.
 
 ## Other fields
-The following fields will be ignored by SIMBA🦁:
+The following fields will be ignored by scRAFIKI:
 * `adata.raw`
 * `adata.uns`
 * `adata.obsm`
