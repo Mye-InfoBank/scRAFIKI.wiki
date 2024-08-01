@@ -1,9 +1,9 @@
-Before starting this section, please make sure that your data is preprocessed as described in the [Dataset preparation](https://github.com/Mye-InfoBank/SIMBA/wiki/Dataset-preparation) section of this wiki. 
+Before starting this section, please make sure that your data is preprocessed as described in the [Dataset preparation](https://github.com/Mye-InfoBank/scRAFIKI/wiki/Dataset-preparation) section of this wiki. 
 
 # Pipeline execution
 The pipeline can be used with the following command:
 ```
-nextflow run Mye-InfoBank/SIMBA -resume -profile <YOUR_PROFILE> --samplesheet "samplesheet.csv"
+nextflow run Mye-InfoBank/scRAFIKI -resume -profile <YOUR_PROFILE> --samplesheet "samplesheet.csv"
 ```
 ## Samplesheet
 The samplesheet is a csv file with the following column names as header:
